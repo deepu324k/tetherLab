@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0F0F0F"/>
+  <!-- Clean geometric tether / 5G signal bars -->
+  <rect x="132" y="292" width="44" height="88" rx="14" fill="#FFFFFF"/>
+  <rect x="198" y="238" width="44" height="142" rx="14" fill="#FFFFFF"/>
+  <rect x="264" y="182" width="44" height="198" rx="14" fill="#E4F78B"/>
+  <rect x="330" y="132" width="44" height="248" rx="14" fill="#E4F78B"/>
+</svg>

@@ -473,7 +473,7 @@ export function BenchmarkView({
       }
 
       if (idleSamples.length === 0) {
-        throw new Error('Could not reach the local speed test server.');
+        throw new Error('Speed test endpoint is temporarily unreachable. Check your connection and try again.');
       }
 
       const trimmedIdle = idleSamples.length > 2 ? idleSamples.slice(1) : idleSamples;
@@ -1157,7 +1157,7 @@ export function BenchmarkView({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-mono text-[#52525B]">
               {statusMessage ||
-                'Ready. Tests run directly against your TetherLab server with zero compression.'}
+                'Ready. Streams uncompressed data across parallel connections to measure true line speed.'}
             </span>
             <span className="font-mono tabular-nums text-[#0F0F0F] font-semibold">
               {progressPct}% · {formatMiB(isRunning ? liveBytes : displayRun?.bytesTransferred ?? 0)}{' '}

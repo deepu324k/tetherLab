@@ -71,7 +71,7 @@ export function OverviewView({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 items-center">
           <div className="xl:col-span-8 space-y-6">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#52525B]">
-              5G Hotspot &amp; USB Tethering Diagnostics
+              TetherLab v1.0.0 · 5G Hotspot &amp; USB Optimizer
             </p>
             <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0F0F0F]">
               Stop losing <span className="text-[#8A8A93]">half your speed</span> on hotspot &amp;
@@ -105,7 +105,7 @@ export function OverviewView({
                 onClick={onOpenAppPack}
                 className="btn-3d btn-3d-light px-4 py-3 text-sm"
               >
-                1-Click Windows .bat
+                Download v1.0 App
               </button>
             </div>
           </div>

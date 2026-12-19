@@ -1,9 +1,0 @@
-{
-  "name": "TetherLab",
-  "short_name": "TetherLab",
-  "description": "5G tethering diagnostics, end-to-end network test, and OS throughput optimizer for Windows and mobile.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f0f0f"
-}

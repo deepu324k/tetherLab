@@ -17,11 +17,14 @@ import { AppPackageView } from './components/AppPackageView';
 import { BenchmarkView } from './components/BenchmarkView';
 import { CalculatorView } from './components/CalculatorView';
 import { GuidedFixView } from './components/GuidedFixView';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { OptimizerScriptsView } from './components/OptimizerScriptsView';
 import { OverviewView } from './components/OverviewView';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { ResearchView } from './components/ResearchView';
 import { TriageView } from './components/TriageView';
 import { calculateGuidedProjection } from './utils/guidedFixes';
+import { APP_VERSION } from './utils/releasePackager';
 import { DEFAULT_PROFILE } from './utils/tetherMath';
 import type { BenchmarkRun, LaptopOS, LinkProfile } from './utils/types';
 
@@ -147,15 +150,18 @@ export default function App() {
       {/* Crisp 3-Zone Sticky White Header (Invisible Tech editorial layout) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E4E6EC]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: Brand Wordmark */}
+          {/* Left: Brand Wordmark + v1.0.0 Badge */}
           <button
             type="button"
             onClick={() => navigate('overview')}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <span className="w-2.5 h-2.5 rounded-sm bg-[#0F0F0F]" aria-hidden="true" />
             <span className="font-display text-lg font-extrabold tracking-tight text-[#0F0F0F]">
               TetherLab
+            </span>
+            <span className="hidden sm:inline font-mono text-[10px] font-bold text-[#3C4DE0] bg-[#EEF0FF] border border-[#CFD6FF] px-1.5 py-0.5 rounded">
+              v{APP_VERSION}
             </span>
           </button>
 
@@ -181,15 +187,24 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right: Tactile Primary CTA */}
-          <button
-            type="button"
-            onClick={() => navigate('benchmark')}
-            className="btn-3d btn-3d-dark px-4 py-2 text-xs sm:text-sm"
-          >
-            System Test
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          {/* Right: Install App + Tactile Primary CTA */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton
+              variant="header"
+              onOpenReleaseHub={() => {
+                setAppTab('pack');
+                navigate('app');
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => navigate('benchmark')}
+              className="btn-3d btn-3d-dark px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm"
+            >
+              System Test
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -319,12 +334,14 @@ export default function App() {
       {/* Minimal White Editorial Footer */}
       <footer className="hidden lg:block border-t border-[#E4E6EC] bg-[#FFFFFF]">
         <div className="max-w-[1280px] mx-auto px-8 py-6 flex items-center justify-between text-xs text-[#6E6E78]">
-          <span className="font-medium text-[#0F0F0F]">
-            TetherLab · 5G Hotspot &amp; USB Tethering Diagnostics
-          </span>
-          <span className="font-mono">Windows · macOS · Linux · Android · iOS</span>
-        </div>
-      </footer>
+            <span className="font-medium text-[#0F0F0F]">
+              TetherLab v{APP_VERSION} · 5G Hotspot &amp; USB Tethering Optimizer
+            </span>
+            <span className="font-mono">Windows · Android · iPhone · macOS · Linux</span>
+          </div>
+        </footer>
+
+        <OfflineIndicator />
 
       {/* Mobile Bottom Navigation Bar */}
       <nav
