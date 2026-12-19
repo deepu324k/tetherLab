@@ -347,37 +347,46 @@ renderScript();
 }
 
 export function buildGitHubActionsWorkflowYml(): string {
-  return `name: Build TetherLab v1.0 Native Releases
+  return `name: Publish TetherLab Release
 
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag to publish (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
 
 permissions:
   contents: write
 
 jobs:
-  build-windows-exe:
+  build-windows-portable:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
       - run: npm ci
       - run: npm run build
       - name: Package Windows Portable Bundle
         shell: pwsh
         run: |
+          $tag = "\${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name || 'v1.0.0' }}"
           New-Item -ItemType Directory -Force release-win | Out-Null
           Copy-Item -Recurse dist/* release-win/
-          Compress-Archive -Path release-win/* -DestinationPath TetherLab-Windows-Dist.zip
+          if (Test-Path RELEASE-NOTES-v1.0.0.md) { Copy-Item RELEASE-NOTES-v1.0.0.md release-win/ }
+          Compress-Archive -Path release-win/* -DestinationPath "TetherLab-$tag-Windows-Dist.zip" -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: TetherLab-Windows-Dist
-          path: TetherLab-Windows-Dist.zip
+          name: windows-release
+          path: TetherLab-*-Windows-Dist.zip
 
   build-android-apk:
     runs-on: ubuntu-latest
@@ -385,24 +394,48 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - run: npm ci
       - run: npm run build
-      - name: Initialize Capacitor Android APK
+      - name: Build Capacitor Android APK
         run: |
+          TAG="\${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name || 'v1.0.0' }}"
           npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
           npx cap init TetherLab com.tetherlab.app --web-dir dist
           npx cap add android
           npx cap sync android
           cd android && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "../TetherLab-\${TAG}-Android.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: TetherLab-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: android-release
+          path: TetherLab-*-Android.apk
+
+  publish-release:
+    needs: [build-windows-portable, build-android-apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: \${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name || 'v1.0.0' }}
+          name: TetherLab \${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name || 'v1.0.0' }}
+          body_path: RELEASE-NOTES-v1.0.0.md
+          generate_release_notes: true
+          make_latest: 'true'
+          files: release-assets/*
 `;
 }
 
