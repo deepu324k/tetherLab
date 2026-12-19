@@ -1,0 +1,6 @@
+{
+  "name": "TetherLab",
+  "description": "5G tethering and hotspot throughput optimizer that diagnoses why Wi-Fi and USB tethering drop speed and generates OS-level tuning scripts to reach near-native 5G performance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
